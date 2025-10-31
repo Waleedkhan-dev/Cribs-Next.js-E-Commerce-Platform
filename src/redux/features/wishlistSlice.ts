@@ -1,0 +1,31 @@
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { Product } from '@/types/product';
+
+interface WishlistState {
+  items: Product[];
+}
+
+const initialState: WishlistState = {
+  items: [],
+};
+
+const wishlistSlice = createSlice({
+  name: 'wishlist',
+  initialState,
+  reducers: {
+    addToWishlist: (state, action: PayloadAction<Product>) => {
+      const exists = state.items.find((i) => i.id === action.payload.id);
+      if (!exists) state.items.push(action.payload);
+    },
+    removeFromWishlist: (state, action: PayloadAction<number>) => {
+      state.items = state.items.filter((i) => i.id !== action.payload);
+    },
+    clearWishlist: (state) => {
+      state.items = [];
+    },
+  },
+});
+
+export const { addToWishlist, removeFromWishlist, clearWishlist } =
+  wishlistSlice.actions;
+export default wishlistSlice.reducer;
